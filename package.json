@@ -1,0 +1,53 @@
+{
+  "name": "mint-unshielded-repro",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "compact": "cd contract && npm run compact",
+    "build:contract": "cd contract && npm run build",
+    "build": "npm run build:contract",
+    "repro": "node --experimental-specifier-resolution=node --loader ts-node/esm src/repro.ts",
+    "repro:preview": "NETWORK=preview node --experimental-specifier-resolution=node --loader ts-node/esm src/repro.ts",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
+    "docker:reset": "docker compose down -v && docker compose up -d"
+  },
+  "dependencies": {
+    "@midnight-ntwrk/compact-runtime": "0.15.0",
+    "@midnight-ntwrk/compact-js": "2.5.0-rc.3",
+    "@midnight-ntwrk/ledger-v8": "8.0.3-rc.1",
+    "@midnight-ntwrk/midnight-js-contracts": "4.0.0-rc.2",
+    "@midnight-ntwrk/midnight-js-http-client-proof-provider": "4.0.0-rc.2",
+    "@midnight-ntwrk/midnight-js-indexer-public-data-provider": "4.0.0-rc.2",
+    "@midnight-ntwrk/midnight-js-level-private-state-provider": "4.0.0-rc.2",
+    "@midnight-ntwrk/midnight-js-network-id": "4.0.0-rc.2",
+    "@midnight-ntwrk/midnight-js-node-zk-config-provider": "4.0.0-rc.2",
+    "@midnight-ntwrk/midnight-js-types": "4.0.0-rc.2",
+    "@midnight-ntwrk/midnight-js-utils": "4.0.0-rc.2",
+    "@midnight-ntwrk/wallet-sdk-facade": "3.0.0-rc.0",
+    "@midnight-ntwrk/wallet-sdk-hd": "3.0.1",
+    "@midnight-ntwrk/wallet-sdk-shielded": "2.1.0-rc.0",
+    "@midnight-ntwrk/wallet-sdk-dust-wallet": "3.0.0-rc.0",
+    "@midnight-ntwrk/wallet-sdk-address-format": "3.1.0-rc.0",
+    "@midnight-ntwrk/wallet-sdk-unshielded-wallet": "2.1.0-rc.0",
+    "mint-repro-contract": "file:contract",
+    "rxjs": "^7.8.1",
+    "ws": "^8.19.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/ws": "^8.18.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.7.0"
+  },
+  "overrides": {
+    "smoldot": "npm:@aspect-build/empty@0.0.0",
+    "@midnight-ntwrk/compact-js": "2.5.0-rc.3",
+    "@midnight-ntwrk/ledger-v8": "8.0.3-rc.1",
+    "@midnight-ntwrk/compact-runtime": "0.15.0"
+  }
+}

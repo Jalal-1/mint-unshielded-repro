@@ -1,0 +1,20 @@
+node_modules/
+dist/
+*.js.map
+*.d.ts.map
+
+# Compact compiler output (managed/ contains generated ZK keys + TS bindings)
+# Include managed/ in git so the repro works without the Compact compiler
+# contract/src/managed/
+
+# Private state storage
+mint-repro-private-state/
+.level/
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
