@@ -4,29 +4,13 @@ export { mint_unshielded }
 
 import CompactStandardLibrary;
 
-ledger owner: Bytes<32>;
 ledger domain_separator: Bytes<32>;
 
-witness local$secret_key(): Bytes<32>;
-witness local$nonce(): Bytes<32>;
-
 constructor(domain_sep: Bytes<32>) {
-  const sk = local$secret_key();
-  owner = derive_public_key(sk);
   domain_separator = disclose(domain_sep);
 }
 
-circuit derive_public_key(sk: Bytes<32>): Bytes<32> {
-  return disclose(persistentHash<Vector<2, Bytes<32>>>([pad(32, "repro:pk:"), sk]));
-}
-
-circuit assert_owner(): [] {
-  const sk = local$secret_key();
-  assert(derive_public_key(sk) == owner, "not owner");
-}
-
 circuit mint_unshielded(amount: Uint<16>, recipient: UserAddress): Bytes<32> {
-  assert_owner();
   assert(disclose(amount) > 0, "zero amount");
   return mintUnshieldedToken(
     domain_separator,

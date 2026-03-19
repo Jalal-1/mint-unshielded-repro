@@ -37,7 +37,7 @@ import { Buffer } from 'buffer';
 import * as Rx from 'rxjs';
 import path from 'node:path';
 
-import { MintRepro, createWitnesses, type MintReproPrivateState } from 'mint-repro-contract';
+import { MintRepro, type MintReproPrivateState } from 'mint-repro-contract';
 
 // ── Configuration ────────────────────────────────────────────────────
 
@@ -275,9 +275,7 @@ async function main() {
   };
 
   // 8. Build contract providers
-  const secretKey = new Uint8Array(32);
-  crypto.getRandomValues(secretKey);
-  const initialPrivateState: MintReproPrivateState = { secretKey };
+  const initialPrivateState: MintReproPrivateState = {};
 
   const zkConfigProvider = new NodeZkConfigProvider<'mint_unshielded'>(zkConfigPath);
   const providers = {
@@ -293,13 +291,12 @@ async function main() {
     midnightProvider: walletAndMidnightProvider,
   };
 
-  // 9. Build compiled contract
-  const witnesses = createWitnesses();
+  // 9. Build compiled contract (no witnesses needed)
   const compiledContract = CompiledContract.make<MintRepro.Contract<MintReproPrivateState>>(
     'MintRepro',
     MintRepro.Contract,
   ).pipe(
-    CompiledContract.withWitnesses(witnesses),
+    CompiledContract.withVacantWitnesses,
     CompiledContract.withCompiledFileAssets(zkConfigPath),
   );
 
@@ -327,7 +324,8 @@ async function main() {
   log('==========================================================');
   log('');
 
-  const recipientAddress = unshieldedKeystore.getBech32Address().asBytes();
+  const pubKeyHex = String(unshieldedKeystore.getPublicKey());
+  const recipientAddress = new Uint8Array(Buffer.from(pubKeyHex, 'hex'));
 
   try {
     const result = await (contract as any).callTx.mint_unshielded(
